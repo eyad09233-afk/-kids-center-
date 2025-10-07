@@ -1,0 +1,78 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>kids center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <style>
+    body, html {
+      margin: 0; padding: 0; height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: white;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-center items-center min-h-screen bg-white">
+
+  <!-- الصفحة الرئيسية -->
+  <div id="page1" class="flex flex-col justify-center items-center w-full max-w-md p-6">
+    <h1 class="text-5xl font-bold text-[#C9B194] mb-10">kids center</h1>
+    <button id="startBtn" class="py-10 px-20 text-3xl rounded-full bg-[#C9B194] text-white hover:bg-[#b09b80] transition-colors select-none">
+      Start
+    </button>
+  </div>
+
+  <!-- صفحة اختيار الدوائر -->
+  <div id="page2" class="hidden flex flex-col w-full max-w-3xl p-5 space-y-8">
+    <div class="flex flex-wrap justify-center gap-8">
+      <button class="circle-button w-28 h-28 rounded-full bg-[#C9B194] text-white text-4xl font-bold flex justify-center items-center hover:bg-[#b09b80] transition-colors select-none" onclick="openLink('A')">A</button>
+      <button class="circle-button w-28 h-28 rounded-full bg-[#C9B194] text-white text-4xl font-bold flex justify-center items-center hover:bg-[#b09b80] transition-colors select-none" onclick="openLink('B')">B</button>
+          <button class="circle-button w-28 h-28 rounded-full bg-[#C9B194] text-white text-4xl font-bold flex justify-center items-center hover:bg-[#b09b80] transition-colors select-none" onclick="openLink('C1')">C1</button>
+
+    </div>
+    <div class="flex flex-wrap justify-center gap-8">
+      <button class="circle-button w-28 h-28 rounded-full bg-[#C9B194] text-white text-4xl font-bold flex justify-center items-center hover:bg-[#b09b80] transition-colors select-none" onclick="openLink('C2')">C2</button>
+      <button class="circle-button w-28 h-28 rounded-full bg-[#C9B194] text-white text-4xl font-bold flex justify-center items-center hover:bg-[#b09b80] transition-colors select-none" onclick="openLink('D1')">D1</button>
+      <button class="circle-button w-28 h-28 rounded-full bg-[#C9B194] text-white text-4xl font-bold flex justify-center items-center hover:bg-[#b09b80] transition-colors select-none" onclick="openLink('D2')">D2</button>
+    </div>
+  </div>
+
+  <script>
+    // إظهار صفحة معينة وإخفاء الباقي
+    function showPage(id) {
+      const pages = [
+        document.getElementById('page1'),
+        document.getElementById('page2')
+      ];
+      pages.forEach(p => p.classList.add('hidden'));
+      const page = document.getElementById(id);
+      if (page) page.classList.remove('hidden');
+    }
+
+    const startBtn = document.getElementById('startBtn');
+    startBtn.addEventListener('click', () => {
+      showPage('page2');
+    });
+
+    // فتح الرابط مباشرة عند اختيار الدائرة
+    function openLink(pageId) {
+      const links = {
+        A: "https://eyad09233-afk.github.io/A/",
+        B: "https://eyad09233-afk.github.io/B/",
+        C1: "https://eyad09233-afk.github.io/C1-/",
+        C2: "https://eyad09233-afk.github.io/C2/",
+        D1: "https://eyad09233-afk.github.io/D1/",
+        D2: "https://eyad09233-afk.github.io/D2/"
+      };
+      const linkToOpen = links[pageId];
+      if (linkToOpen) {
+        window.open(linkToOpen, "_blank");
+      } else {
+        alert("لا يوجد رابط مخصص لهذه الدائرة.");
+      }
+    }
+  </script>
+  <script src="https://www.drv.tw/inc/wd.js?s=afm9ol4v2g6p0rsk7io92w"></script>
+</body>
+</html>
